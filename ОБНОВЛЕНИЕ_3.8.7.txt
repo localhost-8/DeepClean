@@ -1,0 +1,124 @@
+DeepClean 3.8.7 — защитный комплекс ИБ: детекторы семейств угроз, обхода защит, буткитов
+=====================================================================================
+
+Дата: 2025-12-01 · сборка поверх 3.8.6 · тестов: 231/231 (было 227)
+Совместимость: Python 3.10+, Windows x32/x64 (тесты идут на любой ОС)
+
+ЧТО НОВОГО — ЛОКАЛЬНАЯ БАЗА ИНДИКАТОРОВ + ТРИ НОВЫХ СКАНЕРА (M90-M92)
+
+  core/threatdb.py — ЛОКАЛЬНАЯ БАЗА (НОВЫЙ ФАЙЛ)
+    120 семейств по публичным структурным IOC: RAT/бэкдоры (XWorm, AsyncRAT,
+    Remcos, Agent Tesla, Warzone, njRAT, NanoCore, DCRat/DarkCrystal,
+    Quasar, DarkGate, SectoRAT (Arechclient), ValleyRAT, NetSupport, Venom,
+    Ghost/Orcus/Bit/Lime/Revenge/Parallax/Fatal RAT, PlugX, Pupy, Gh0st),
+    стилеры (LummaC2, RedLine, Vidar, Raccoon, StealC, Rhadamanthys,
+    MetaStealer, RisePro, Snake, Mystic, Aurora, Meduza, DanaBot,
+    Phemedrone, WhiteSnake, Exela, Titan, Blank Grabber, Legion, Prynt,
+    StrelaStealer, MassLogger), клипперы (Laplas, Venom), загрузчики
+    (Emotet, QakBot, IcedID, Pikabot, Latrodectus, Smokeloader, GootLoader,
+    HijackLoader, SystemBC, SocGholish, TrickBot, Bumblebee, Amadey,
+    PrivateLoader, Matanbuchus, GuLoader, PureCrypter, BatLoader, Raspberry
+    Robin, Gamaredon, Tofsee, Cutwail), банкинг (Dridex, Ursnif/Gozi,
+    ZLoader, XLoader/FormBook, Grandoreiro, Mekotio, Mispadu, Casbaneiro),
+    вымогатели (LockBit, Qilin, RansomHub, Akira, Play, Cl0p, Medusa,
+    Black Basta, BianLian, Rhysida, 8Base, Cactus, DragonForce, Fog, Babuk,
+    BlackSuit, Hunters International, Eldorado, INC Ransom, Knight,
+    Cicada3301, Lynx, Meow, Brain Cipher, Embargo), майнеры (скрытые сборки
+    XMRig, SilentCryptoMiner), руткиты (r77, Necurs, BlackLotus, Bootkitty,
+    CosmicStrand, TrickBoot, MosaicRegressor), C2-фреймворки (Cobalt Strike,
+    Sliver, Havoc, Mythic, Brute Ratel C4). Плюс наборы: RMM-инструменты
+    (легитимные — контекст, не вердикт), LOLBin-паттерны, AMSI/ETW-маркеры,
+    C2-инфраструктура (webhook/туннели), BYOVD-драйверы, ClickFix-маркеры.
+
+  M90 — СИГНАТУРЫ УГРОЗ (modules/threatsig.py, НОВЫЙ)
+    Сверка файлов пользовательских корней с базой: доказательства с весами
+    (имя файла 1, каталог 1, строка-маркер 2, автозапуск +1). Уверенность:
+    1 — низкая (report), 2-3 — средняя (report), >=4 — высокая (карантин
+    по подтверждению). НИЧЕГО не объявляется вредоносным по одному
+    совпадению — в находке перечислены все индикаторы и метод проверки.
+    Легитимные RMM (AnyDesk, TeamViewer, ScreenConnect, Atera, Splashtop,
+    RustDesk, MeshAgent, Tactical RMM, PuTTY, ngrok, cloudflared)
+    оцениваются по КОНТЕКСТУ установки: служба/Program Files — норма;
+    портативная копия в Temp/Roaming — подозрительно (report, решение
+    за пользователем). C2-инфраструктура в содержимом (Discord/Telegram
+    webhook, pastebin, ngrok/trycloudflare, raw-gist) — report с меткой.
+
+  M91 — ОБХОД ЗАЩИТ (modules/evasion.py, НОВЫЙ)
+    LOLBins в АВТОЗАПУСКЕ (mshta+http, certutil -urlcache, bitsadmin
+    /transfer, rundll32 javascript:, regsvr32+scrobj.dll/.sct, wmic process
+    call create, msiexec+http, powershell -w hidden, powershell
+    IEX+http, curl -o+http); C2 в командах автозапуска; AMSI/ETW-обход в
+    скриптах (amsiInitFailed, AmsiUtils, EtwEventWrite); BYOVD — службы и
+    файлы с публично уязвимыми драйверами (RTCore64, gdrv, dbutil 2.3,
+    msio, ene/asio, procexp/processhacker); свежие копии
+    ntdll/kernel32/user32 вне System32 (unhooking); ClickFix-приманки
+    («нажмите Win+R и вставьте» + исполнитель) в Desktop/Downloads.
+    IFEO Debugger остаётся доменом M61, DLL side-loading — M89: домены
+    не дублируются.
+
+  M92 — БУТКИТЫ/РУТКИТЫ (modules/bootshield.py, НОВЫЙ)
+    Secure Boot (UEFISecureBootEnabled — фактор риска BlackLotus/
+    Bootkitty); опасные флаги BCD (testsigning/nointegritychecks/
+    hypervisorlaunchtype Off — bcdedit ТОЛЬКО читается); fileless-стейджеры
+    автозапуска (encoded+скрытое окно — стиль r77); службы с маркерами
+    руткит-семейств; нестандартные EFI-загрузчики в <SystemDrive>\EFI.
+    ЧЕСТНЫЕ ОГРАНИЧЕНИЯ (пишутся в отчёт): прошивку UEFI/PSP из работающей
+    ОС проверить нельзя — для firmware-семейств нужен офлайн-анализ прошивки
+    и обновления вендора; аномалии драйверов без семейственных маркеров —
+    домен M66 (индикаторы руткитов).
+
+ГРАНИЦЫ И БЕЗОПАСНОСТЬ (по ТЗ)
+  * Сканеры ДЕТЕКТИРУЮЩИЕ: ничего не исполняют, не патчат систему и не
+    пишут в прошивку; действия — report/quarantine (карантин обратим
+    через --rollback).
+  * Собственные драйверы/буткиты НЕ реализуются и не подписываются — это
+    территория малвари; реализовано только их ОБНАРУЖЕНИЕ.
+  * Границы скана явные: пользовательские корни (AppData/Temp/Downloads/
+    Desktop/Documents, PUBLIC, PROGRAMDATA), глубина 3, дедлайн, лимит
+    находок; реестр — только чтение RUN/IFEO/SecureBoot/служб; права
+    администратора не нужны; система не сканируется без запуска
+    пользователем.
+  * Точные SHA-256/мьютексы семейств в базу НЕ включены — без обновляемой
+    внешней базы они мгновенно устаревают и дают ложные срабатывания;
+    онлайн-проверка хэшей — модуль M86 (MalwareBazaar/VirusTotal, всё
+    в RAM).
+
+ИНТЕГРАЦИЯ
+  * Реестр модулей: 92 (M90-92 в L2/L3, risk high, без opt-in).
+  * Полный скан: секция «Безопасность и угрозы» (+M90-M92); smart-прогон
+    включает новые сканеры; точечный запуск --modules M90,M91,M92.
+  * Тесты: 231/231 — новые t_threatdb_families, t_threatsig_module,
+    t_evasion_module, t_bootshield_module; t_version_386 -> t_version_387;
+    гейты счётчиков обновлены (92 модуля, smart 90, секции). Всё герметично
+    (подменённая система, без SKIP на любой ОС).
+  * BUILD.py: plan-гейт на 92 модуля + обязательные файлы (threatdb и три
+    модуля); версия 3.8.7; Defender-щит и повтор Nuitka из 3.8.6-build
+    сохранены.
+
+ЗАПУСК
+  * Обновление: python install_387.py (установка 11 файлов + прогон всех
+    231 тестов; --dry-run / --skip-tests / --verify доступны).
+  * Новые сканеры: python DeepClean.py --modules M90,M91,M92 --dry-run
+    (или уровни L2/L3, --full-scan).
+  * Сборка как раньше: python BUILD.py.
+
+ФАЙЛЫ ОБНОВЛЕНИЯ (11)
+  core/threatdb.py        НОВЫЙ   база: 120 семейств + RMM/LOLBin/AMSI/ETW/
+                                  C2/BYOVD/ClickFix-наборы + чистые функции
+                                  матчинга с весами доказательств
+  modules/threatsig.py    НОВЫЙ   M90: семейства + RMM-контекст + C2-метки
+  modules/evasion.py      НОВЫЙ   M91: AMSI/ETW, BYOVD, LOLBins, ClickFix
+  modules/bootshield.py   НОВЫЙ   M92: Secure Boot, BCD, EFI, fileless
+  modules/__init__.py     реестр модулей: +M90-M92 (итого 92)
+  core/fullscan.py        секция «Безопасность и угрозы»: +M90-M92
+  core/consts.py          VERSION = '3.8.7'
+  tests/run_tests.py      231 тест (гейты 92 модулей + 4 новых теста)
+  DeepClean.py            changelog 3.8.7 в заголовке
+  BUILD.py                plan-гейт 92 + must-файлы + 231 тест
+  ОБНОВЛЕНИЕ_3.8.7.txt    этот отчёт (ставится в корень проекта)
+
+ПРОВЕРЕНО
+  * Полный прогон tests/run_tests.py: 231 успешно, 0 провалено, 0 SKIP.
+  * BUILD.py --plan: структура, реестр 92, шифрование round-trip +
+    tamper-детект, самозащита, синтаксис всего проекта — ошибок нет.
+  * Установщик проверен на чистом дереве 3.8.6 (установка -> 231/231).

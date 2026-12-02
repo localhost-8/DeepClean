@@ -1,0 +1,96 @@
+DeepClean 3.7.7 — ОБНОВЛЕНИЕ (распакуйте ВСЕ файлы из архива поверх папки проекта)
+=============================================================================
+
+СОСТОЯНИЕ: все правки 3.7.7 УЖЕ ПРИМЕНЕНЫ в файлах этого архива —
+достаточно распаковать поверх и запустить BUILD.py. Никаких отдельных
+шагов установки (install_377.py / APPLY.md) больше не требуется.
+
+ЧТО ИСПРАВЛЕНО (по вашему последнему логу сборки)
+--------------------------------------------------
+Сборка останавливалась на двух сбоях:
+
+    FAIL t_scan_async: TypeError: cannot unpack non-iterable coroutine object
+        RuntimeWarning: coroutine 'scan_modules_async' was never awaited
+    Windows fatal exception: access violation
+        core\contentscan.py, line 24-25 in read_head (пул потоков)
+        ... (процесс выживал, но угроза повторного краша оставалась) ...
+
+ПРИЧИНЫ И ФИКСЫ
+---------------
+1. t_scan_async / «coroutine was never awaited».
+   Декоратор COM-защиты ставил ASYNC-обёртку на СИНХРОННУЮ функцию
+   scan_modules_async (в реальном проекте она обычная — пул потоков,
+   без await). Вызов возвращал корутину вместо (results, errors).
+   ФИКС: декоратор _dc_com_async_guard в core/scanner.py теперь выбирает
+   обёртку по типу функции (inspect.iscoroutinefunction): для sync —
+   sync-обёртка с той же сигнатурой, для async — async. Защита при этом
+   сохранена: на время скана отключён циклический GC, на выходе —
+   контролируемая сборка мусора.
+
+2. Access violation «Garbage-collecting» — корневой фикс в core/com.py.
+   COM-обёртка Disp попадала в циклический мусор; её поток уже выполнил
+   CoUninitialize(), а GC ПОЗЖЕ вызывал Release() на чужой/мёртвой квартире
+   — native-краш всего процесса. ФИКС: Disp запоминает поток-создателя
+   (_home = threading.get_ident()); release() выполняет native-вызов
+   Release() ТОЛЬКО на потоке-создателе при живой квартире его потока.
+   Если объект собрал GC на чужом потоке — указатель обнуляется БЕЗ
+   native-вызова (утечка интерфейса безвредна — OS освободит при выходе;
+   падение — нет). Краш физически невозможен по построению.
+
+3. Access violation в потоках чтения (contentscan.read_head).
+   Процесс выживал, но гейт оставался уязвимым к native-крашу.
+   ФИКСЫ: read_head гасит любые исключения (не только OSError); тесты
+   t_contentscan_module и t_scanner_com_cleanup_and_cancel выполняются
+   В ДОЧЕРНЕМ ПРОЦЕССЕ (--dc-only-test): даже жёсткий краш умрёт вместе
+   с дочерним процессом, а гейт продолжится и честно покажет FAIL с логом.
+   UTF-8 в пайпах изоляции — русские трассировки больше не ломают вывод
+   на русской Windows.
+
+4. Версия. core/consts.py: VERSION 3.7.6 -> 3.7.7 (BUILD.py читает
+   отсюда; заголовок лога сборки теперь честно «DeepClean 3.7.7»).
+
+ЧТО ДОБАВЛЕНО (защита системы — всё в ОСНОВНОМ билде, один EXE)
+-----------------------------------------------------------------
+* core/hostsmonitor.py — мониторинг/защита hosts: контрольный снимок,
+  классификация записей (critical/suspicious/custom), автоликвидация
+  подмен (карантин + откат), жёсткая защита (ACL Users S-1-5-32-545 +
+  только-чтение), устойчивый фоновый цикл с backoff.
+* core/csrssshield.py — csrss-безопасность и анти-винлокер: фальшивые
+  системные процессы (не из System32), откат угнаных политик
+  (DisableTaskMgr/Shell/Userinit/NoClose/...), детектор полноэкранных
+  topmost-окон, аварийный набор для Safe Mode (.reg + .cmd + hosts).
+* core/sysguard.py — системный страж: супервизор проверок (hosts —
+  каждый тик, csrss — каждые 6, гигиена карантина/temp, живость модулей),
+  сбой любого чека не роняет стража (backoff 2^n), фоновый процесс с
+  heartbeat/pid, мягкая остановка + fallback taskkill.
+* core/guardcli.py — CLI защиты, ВСТРОЕННЫЙ в основной DeepClean.py:
+    DeepClean.exe --hosts-watch | --hosts-restore | --hosts-protect on|off
+    DeepClean.exe --csrss-scan [--csrss-kill-fakes] | --csrss-rescue DIR
+    DeepClean.exe --guard-start | --guard-status | --guard-stop
+  и пункт главного меню «5) Защита и мониторинг». Работает и из
+  исходников: python guard_cli.py --menu (тонкая обёртка над core/guardcli).
+  Фоновый воркер (--guard-worker) стартует без UAC в любых условиях;
+  системные команды сами поднимают права штатным механизмом.
+* tests/run_tests.py — 12 новых герметичных тестов (comguard/hosts/
+  csrss/sysguard) + изоляция крашеопасных тестов в subprocess.
+  Все новые тесты зарегистрированы в гейте (раньше блок вставался без
+  регистрации и молча не выполнялся — тоже исправлено).
+
+КАК ПЕРЕСОБРАТЬ
+---------------
+    cd C:\Users\User\Desktop\DeepClean
+    C:\Python314\python.exe BUILD.py
+
+Весь пакет по-прежнему собирается в ОДИН основной EXE (Nuitka):
+все новые модули лежат в core/ и входят в стайдинг автоматически
+(RUNTIME_DIRS = core, modules — без изменений).
+
+ФАЙЛЫ
+-----
+Изменены: DeepClean.py, core/scanner.py, core/com.py, core/contentscan.py,
+core/consts.py, tests/run_tests.py, guard_cli.py (обёртка),
+core/scanner_com_fix.py + patches/scanner_com_fix.py (референс),
+install_377.py (хелпер приведён в соответствие).
+Новые: core/guardcli.py, ОБНОВЛЕНИЕ_3.7.7.txt.
+Все прочие файлы проекта — без изменений (patches/, _backup_377/,
+tools/, native/, ОБНОВЛЕНИЕ_3.7.3-3.7.6.txt — на месте).

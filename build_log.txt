@@ -1,0 +1,238 @@
+[build] Самолечение: core/locks.py — уже исправлено.
+[build] Самолечение: core/com.py — уже исправлено.
+[build] Самолечение: core/com.py — уже исправлено.
+[build] Самолечение: core/appaudit.py — уже исправлено.
+[build] Самолечение: core/acl.py — уже исправлено.
+[build] Самолечение: core/acl.py — уже исправлено.
+[build] Самолечение: modules/adsscan.py — уже исправлено.
+[build] Самолечение: core/tasksched.py — уже исправлено.
+[build] Самолечение: modules/vmhosts.py — уже исправлено.
+[build] Самолечение: modules/bootshield.py — уже исправлено.
+[build] Самолечение: modules/caches.py — уже исправлено.
+[build] Самолечение: modules/__init__.py — патч не ложится ни на один известный вариант (файл изменён вручную); проверка остаётся тестам ЭТАПА 0b.
+[build] Самолечение: modules/__init__.py — уже исправлено.
+[build] Самолечение: core/fullscan.py — уже исправлено.
+[build] Самолечение: core/consts.py — патч не ложится ни на один известный вариант (файл изменён вручную); проверка остаётся тестам ЭТАПА 0b.
+[build] Самолечение: DeepClean.py — патч не ложится ни на один известный вариант (файл изменён вручную); проверка остаётся тестам ЭТАПА 0b.
+[build] Самолечение: DeepClean.py — уже исправлено.
+[build] Самолечение: DeepClean.py — уже исправлено.
+[build] Самолечение: DeepClean.py — уже исправлено.
+[build] Самолечение: DeepClean.py — уже исправлено.
+[build] Самолечение: DeepClean.py — уже исправлено.
+[build] Самолечение: DeepClean.py — уже исправлено.
+[build] Самолечение: tests/run_tests.py — уже исправлено.
+[build] Самолечение: tests/run_tests.py — уже исправлено.
+[build] Самолечение: tests/run_tests.py — патч не ложится ни на один известный вариант (файл изменён вручную); проверка остаётся тестам ЭТАПА 0b.
+[build] Самолечение: tests/run_tests.py — уже исправлено.
+[build] Самолечение: tests/run_tests.py — уже исправлено.
+[build] Самолечение: tests/run_tests.py — уже исправлено.
+[build] Самолечение: tests/run_tests.py — уже исправлено.
+[build] Самолечение: tests/run_tests.py — уже исправлено.
+[build] Самолечение: core/search.py — уже исправлено.
+[build] Самолечение: core/consts.py — патч не ложится ни на один известный вариант (файл изменён вручную); проверка остаётся тестам ЭТАПА 0b.
+[build] Самолечение: DeepClean.py — патч не ложится ни на один известный вариант (файл изменён вручную); проверка остаётся тестам ЭТАПА 0b.
+[build] Самолечение: DeepClean.py — уже исправлено.
+[build] Самолечение: DeepClean.py — уже исправлено.
+[build] Самолечение: DeepClean.py — уже исправлено.
+[build] Самолечение: tests/run_tests.py — уже исправлено.
+[build] Самолечение: tests/run_tests.py — уже исправлено.
+[build] Самолечение: core/consts.py — патч не ложится ни на один известный вариант (файл изменён вручную); проверка остаётся тестам ЭТАПА 0b.
+[build] Самолечение: DeepClean.py — патч не ложится ни на один известный вариант (файл изменён вручную); проверка остаётся тестам ЭТАПА 0b.
+[build] Самолечение: DeepClean.py — уже исправлено.
+[build] Самолечение: DeepClean.py — уже исправлено.
+[build] Самолечение: DeepClean.py — уже исправлено.
+[build] Самолечение: modules/__init__.py — патч не ложится ни на один известный вариант (файл изменён вручную); проверка остаётся тестам ЭТАПА 0b.
+[build] Самолечение: modules/__init__.py — уже исправлено.
+[build] Самолечение: core/fullscan.py — уже исправлено.
+[build] Самолечение: core/integrity.py — уже исправлено.
+[build] Самолечение: tests/run_tests.py — уже исправлено.
+[build] Самолечение: tests/run_tests.py — патч не ложится ни на один известный вариант (файл изменён вручную); проверка остаётся тестам ЭТАПА 0b.
+[build] Самолечение: tests/run_tests.py — уже исправлено.
+[build] Самолечение: tests/run_tests.py — уже исправлено.
+[build] Самолечение: tests/run_tests.py — уже исправлено.
+[build] Самолечение: DeepClean.py — патч не ложится ни на один известный вариант (файл изменён вручную); проверка остаётся тестам ЭТАПА 0b.
+[build] Самолечение: DeepClean.py — уже исправлено.
+[build] Самолечение: DeepClean.py — уже исправлено.
+[build] Самолечение: DeepClean.py — уже исправлено.
+[build] Самолечение: DeepClean.py — уже исправлено.
+[build] Самолечение: DeepClean.py — уже исправлено.
+[build] Самолечение: DeepClean.py — уже исправлено.
+[build] Самолечение: DeepClean.py — уже исправлено.
+[build] Самолечение: core/consts.py — патч не ложится ни на один известный вариант (файл изменён вручную); проверка остаётся тестам ЭТАПА 0b.
+[build] Самолечение: core/consts.py — патч не ложится ни на один известный вариант (файл изменён вручную); проверка остаётся тестам ЭТАПА 0b.
+[build] Самолечение: core/brain.py — уже исправлено.
+[build] Самолечение: tests/run_tests.py — уже исправлено.
+[build] Самолечение: DeepClean.py — патч не ложится ни на один известный вариант (файл изменён вручную); проверка остаётся тестам ЭТАПА 0b.
+[build] Самолечение: DeepClean.py — уже исправлено.
+[build] Самолечение: core/consts.py — патч не ложится ни на один известный вариант (файл изменён вручную); проверка остаётся тестам ЭТАПА 0b.
+[build] Самолечение: tests/run_tests.py — уже исправлено.
+[build] Самолечение: новые модули 3.8.8 уже на месте.
+[build] Самолечение: core/firstrun.py — ЗАПИСАН (модуль 3.8.9: первый запуск/само-установщик).
+[build] Самолечение: модули 3.8.10 уже на месте.
+[build] Самолечение: core/firstrun.py — ЗАПИСАН (модуль 3.8.11: полная проверка/уровни L1-L3).
+[build] Самолечение: модули 3.8.12 уже на месте.
+[build] Самолечение: модули 3.8.13 (selflog/pathindex) уже на месте.
+[build] Самолечение 3.8.13: core/consts.py — версия 3.8.13 + LEVELS без скобок.
+[build] Самолечение 3.8.13: DeepClean.py — тихий запуск + меню + докстринг.
+[build] Самолечение: core/gui.py — ЗАПИСАН (модуль 3.8.14: GUI/манифест в памяти/самовосстановление/многопоточность).
+[build] Самолечение 3.8.14: core/consts.py — версия 3.8.14.
+[build] Самолечение 3.8.14: DeepClean.py — GUI + манифест в памяти + самовосстановление.
+[build] Самолечение 3.8.15: core/consts.py — записан (всеохватный контур/ядро защиты).
+[build] Самолечение 3.8.15: DeepClean.py — записан (всеохватный контур/ядро защиты).
+[build] Самолечение 3.8.16: core/gui.py — записан (умный выбор: мультивыбор, приближённый ввод, умный браузер, полный GUI).
+[build] Самолечение 3.8.16: DeepClean.py — записан (умный выбор: мультивыбор, приближённый ввод, умный браузер, полный GUI).
+[build] Самолечение 3.8.16: core/consts.py — записан (умный выбор: мультивыбор, приближённый ввод, умный браузер, полный GUI).
+[build] Привязка дерева сборки: эта машина подтверждена (build_machine.key).
+[build] ═══ DeepClean 3.8.16: единый конвейер сборки (главная папка) ═══
+[build] Синтаксический гейт: 246 .py компилируются (Python 3.10.11).
+[build] Python 3.10.11 · DeepClean 3.8.16
+[build] Разрядность: ОС x64 · Python 64 бит · WOW64: нет · представления реестра: 32+64
+[build] Компилятор: MSVC не найден — используется MinGW64 (Nuitka скачает его автоматически, ключ --assume-yes-for-downloads).
+[build] Cython-этап отключён, но это НЕ пропуск модулей: Nuitka сам компилирует ВЕСЬ код проекта (87+ модулей) в C и машинный код.
+[build] $ C:\Program Files (x86)\Thonny\python.exe tests\run_tests.py  (cwd=C:\Users\User\Downloads\DeepClean)
+PASS t_human_size (0.00s)
+PASS t_parse_size (0.00s)
+PASS t_junk_segments_verbatim (0.00s)
+PASS t_junk_no_system_names (0.00s)
+PASS t_protected_dir_guard (0.00s)
+PASS t_version_key_dotted (0.00s)
+PASS t_version_key_year (0.00s)
+PASS t_version_key_build (0.00s)
+PASS t_version_key_rnum (0.00s)
+PASS t_version_key_rejects_words (0.00s)
+PASS t_group_versioned (0.00s)
+PASS t_keep_newest (0.00s)
+PASS t_keep_active_version (0.00s)
+PASS t_rot13 (0.00s)
+PASS t_parse_pnputil (0.00s)
+PASS t_driver_dupes_keeps_newest (0.00s)
+PASS t_parse_route_table (0.00s)
+PASS t_extract_exe_path (0.00s)
+PASS t_lnk_targets (0.00s)
+PASS t_path_exists (0.00s)
+PASS t_similarity (0.00s)
+PASS t_quarantine_roundtrip (0.00s)
+PASS t_quarantine_cipher (0.00s)
+PASS t_vault_quarantine_restore (0.06s)
+PASS t_vault_purge (0.01s)
+PASS t_keystream_deterministic (0.00s)
+PASS t_direct_delete_no_backup (0.05s)
+PASS t_direct_delete_tree_no_backup (0.06s)
+PASS t_pfro_merge (0.00s)
+PASS t_reg_json_roundtrip (0.00s)
+PASS t_engine_quarantine_action (0.13s)
+PASS t_engine_dry_run_no_changes (0.05s)
+PASS t_engine_protected (0.06s)
+PASS t_engine_report_action (0.06s)
+PASS t_module_registry (0.00s)
+PASS t_level_subset (0.00s)
+PASS t_optin_modules (0.00s)
+PASS t_protected_lists (0.00s)
+PASS t_pup_no_false_positive (0.00s)
+PASS t_env_keys_required (0.00s)
+PASS t_drive_scan_names (0.00s)
+PASS t_expander_env_map (0.00s)
+PASS t_expander_known_roots (0.00s)
+PASS t_expander_profiles_mock (0.00s)
+PASS t_scanutil_junk_dirs (0.06s)
+PASS t_scanutil_files (0.07s)
+PASS t_bomb_detection (0.04s)
+PASS t_symlink_not_followed (0.00s)
+PASS t_hardlink_engine (0.06s)
+PASS t_prune_empty_dirs (0.05s)
+PASS t_quarantine_embedded_path (0.00s)
+PASS t_no_artifacts_on_init (0.06s)
+PASS t_recycle_clean_dry (0.06s)
+PASS t_preflight_guard (0.06s)
+PASS t_dedup_scan (0.08s)
+PASS t_dedup_keep_priority (0.00s)
+PASS t_scanner_run_clean (0.06s)
+PASS t_scan_async (2.04s)
+PASS t_settings_flow (0.00s)
+PASS t_brain_plan_levels (0.01s)
+PASS t_brain_decide_buckets (0.00s)
+PASS t_brain_tune_workers (0.05s)
+PASS t_parse_module_selection (0.04s)
+PASS t_cli_parser (0.02s)
+PASS t_cli_settings_flow (0.16s)
+КАРАНТИН: RAM-сессия — 0 объектов · дисковый (сборки до 3.3) — 0 объектов
+Восстановление: --rollback <ID> · последний: --rollback last · все: --rollback all --yes
+КАРАНТИН: RAM-сессия — 1 объектов · дисковый (сборки до 3.3) — 0 объектов
+  [ram ] f1af28dbc87a4482959a4172        768 B  C:\Users\User\AppData\Local\Temp\dc_rb_bhlxchew\victim.bin
+Восстановление: --rollback <ID> · последний: --rollback last · все: --rollback all --yes
+  восстановлен: C:\Users\User\AppData\Local\Temp\dc_rb_bhlxchew\victim.bin
+Итого: восстановлено 1, ошибок 0.
+  восстановлен: C:\Users\User\AppData\Local\Temp\dc_rb_bhlxchew\victim.bin
+Итого: восстановлено 1, ошибок 0.
+Объект «deadbeef» не найден (доступные: --rollback list).
+PASS t_cli_rollback_session (0.21s)
+Отчёт сессии: C:\Users\User\AppData\Local\Temp\dc_rep__5juxni_\rep2.txt
+PASS t_cli_report_generation (0.29s)
+PASS t_expert_mode_plan (0.06s)
+PASS t_task_suspicious (0.00s)
+PASS t_wmi_audit_classlist (0.00s)
+PASS t_appx_verbatim_commands (0.00s)
+PASS t_engine_unknown_action (0.06s)
+PASS t_finding_defaults (0.00s)
+PASS t_normalize_name (0.00s)
+PASS t_size_bucket (0.00s)
+PASS t_engine_exec_action (0.13s)
+PASS t_findings_integrated_m45 (1.87s)
+PASS t_ghostdev_parse_blocks (0.00s)
+PASS t_hardening_hosts_audit (0.00s)
+PASS t_hardening_firewall_parse (0.00s)
+PASS t_diskan_analyze_and_bar (0.01s)
+PASS t_diskan_find_folders (0.01s)
+PASS t_webtools_manifest_name (0.01s)
+PASS t_procctl_is_protected (0.01s)
+PASS t_actions_process_protection (0.05s)
+PASS t_bgmodes_scan_clean (0.12s)
+PASS t_forensics_scan_stub (0.13s)
+PASS t_safemode_non_windows (0.00s)
+PASS t_vault_index_roundtrip (0.06s)
+PASS t_diskmod_url_target (0.01s)
+PASS t_ransom_location_class (0.00s)
+PASS t_ransom_evaluate (0.00s)
+PASS t_ransom_matchers_nonwindows (0.05s)
+PASS t_guestclean_pure (0.00s)
+PASS t_oemclean_classify (0.00s)
+PASS t_oemclean_quiet_cmd (0.00s)
+PASS t_smart_composition (0.00s)
+PASS t_deepjunk_module (0.21s)
+PASS t_selfhosts_classify (0.00s)
+PASS t_netports_helpers (0.06s)
+PASS t_timebombs_module (0.21s)
+PASS t_dropzones_double_ext (0.00s)
+PASS t_securfix_exclusion_bad (0.00s)
+PASS t_bhijack_value_risk (0.00s)
+PASS t_new_modules_nonwindows_scan (0.63s)
+PASS t_smart_prepass_nonwindows (0.05s)
+PASS t_smart_watch_once (0.14s)
+PASS t_guard_module_scan_nonwindows (3.16s)
+PASS t_guests_module_scan_nonwindows (0.41s)
+PASS t_oem_module_scan_nonwindows (0.06s)
+PASS t_ransom_blocklist_and_neutralize_nonwindows (0.06s)
+PASS t_cli_smart_flags (0.01s)
+PASS t_locks_nonwindows (0.03s)
+PASS t_techjunk_module (0.17s)
+PASS t_legacy_module (0.07s)
+PASS t_contentscan_module (0.75s)
+PASS t_hiddenjunk_module (0.13s)
+PASS t_sysload_and_suggest (0.37s)
+PASS t_cveaudit_module (0.06s)
+PASS t_engine_force_procs_fallback (0.13s)
+PASS t_integrity_manifest (0.02s)
+PASS t_build_dist_obfuscated (3.43s)
+PASS t_browser_userdata_guard (0.00s)
+PASS t_browsers_module (0.11s)
+PASS t_browsers_old_versions (0.08s)
+PASS t_envcheck_path_logic (0.00s)
+PASS t_envcheck_module (0.06s)
+PASS t_svcapi_config_layout (0.00s)
+PASS t_com_thread_local (0.00s)
+PASS t_excludes_flow (0.06s)
+PASS t_engine_browser_guard (0.00s)
+PASS t_disk_filter (0.06s)
+PASS t_registry_83_modules (0.00s)
+PASS t_search_categories_valid (0.01s)
+PASS t_search_resolve_aliases_and_modules (0.00s)

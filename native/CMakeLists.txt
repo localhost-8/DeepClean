@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.16)
+project(deepclean_native CXX)
+set(CMAKE_CXX_STANDARD 17)
+add_library(deepclean_native SHARED deepclean_native.cpp)
+set_target_properties(deepclean_native PROPERTIES PREFIX "")
+target_link_libraries(deepclean_native kernel32)
