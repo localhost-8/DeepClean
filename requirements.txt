@@ -1,26 +1,30 @@
-# DeepClean работает на чистом стандартном Python 3.10+ без обязательных внешних зависимостей.
-# Всё, что ниже, — ОПЦИОНАЛЬНО: без этих пакетов программа полностью работоспособна
-# (используются встроенные модули стандартной библиотеки).
-#
-# v3.8.0 (умный анализатор приложений) новых зависимостей НЕ добавляет:
-# разбор PE/свойств файла, ACL-изоляция, файрвол и реестр 32/64 — чистые
-# ctypes/структуры (core/peinfo.py, core/bitness.py, core/acl.py,
-# core/appaudit.py, core/appisolation.py, core/appremoval.py).
-#
-# Опционально:
-# cryptography>=42.0  # опционально: AES-256-CTR карантина (без неё — встроенный SHA-256-CTR)
-#
-# Сборка защищённого exe (опционально, только Windows):
-#   nuitka cython zstandard ordered-set   # ставит сам BUILD.py
-#   Visual Studio Build Tools (нагрузка «Разработка классических приложений на C++»)
-#   — или MinGW64, который Nuitka скачает автоматически (ключ --mingw64)
-#   Разрядность EXE следует за разрядностью Python: 32-битный Python → 32-битный
-#   EXE, 64-битный → 64-битный. BUILD.py печатает разрядность перед сборкой;
-#   сам DeepClean поддерживает обе (честный System32 через Sysnative, реестр
-#   KEY_WOW64_64KEY/32KEY, битность каждого PE).
-#
-# Сборка нативного ускорителя (опционально):
-#   cmake -S native -B native\build && cmake --build native\build --config Release
-#
-# Подпись кода (обязательна для корпоративного контура):
-#   python tools\sign.py dist\DeepClean.exe --thumbprint <SHA1 отпечаток>
+DeepClean работает на чистом стандартном Python 3.10+ без обязательных внешних зависимостей.
+
+Опционально:
+cryptography>=42.0    # AES-256-CTR для карантина (без неё используется встроенный SHA-256-CTR)
+
+Сборка exe (Windows, Nuitka — рекомендованный путь; tkinter НЕ нужен —
+интерфейс полностью терминальный, tools/aces и плагины вшиваются в сборку):
+pip install nuitka
+python BUILD.py            # тесты + onedir-сборка + UAC-админ + удаление *.old
+python BUILD.py --mingw    # вариант без MSVC
+
+Сборка нативного ускорителя (опционально):
+cmake -S native -B native\build && cmake --build native\build --config Release
+
+Подпись кода (обязательна для корпоративного контура):
+python tools\sign.py dist\DeepClean.dist\DeepClean.exe --thumbprint <SHA1 отпечаток>
+
+Инструменты (запускаются самостоятельно, ядро не нужно):
+python tools\aces\aces.py --help     # поиск/состояние/запуск инструментов
+python tools\repair.py --help        # SFC/DISM/оболочка/загрузка
+python tools\updates.py --check      # пакеты/патчи/драйверы (официальные источники)
+python tools\harden.py --check       # меры безопасности: аудит и --fix
+
+Списки автоматизации: в каждой папке лежит АВТОМАТИЗАЦИЯ.txt
+(перегенерация: python tools\gen_manifests.py).
+
+Тесты (Linux/Windows, без прав администратора):
+python tests\run_tests.py   # 124 проверки, включая pin-тесты защиты
+python tests\smoke_menu.py  # меню через псевдо-терминал
+python tests\smoke_diag.py  # диагностика через псевдо-терминал
